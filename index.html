@@ -1,144 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tele-Port | Interactive Portal</title>
-
   <link rel="stylesheet" href="style.css">
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"
-    crossorigin="anonymous"
-    defer>
-  </script>
-
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous" defer></script>
   <script src="script.js" defer></script>
 </head>
-
 <body>
   <main>
     <h1>TELE-PORT</h1>
-    <p class="tagline">
-      Opening Portals. Creating Connections.
-    </p>
+    <p class="tagline">Opening Portals. Creating Connections.</p>
 
-    <!-- Live Webcam Portal -->
     <div class="camera-container" id="portal">
-
-      <video
-        id="camera"
-        autoplay
-        playsinline
-        muted
-        aria-label="Live webcam used for hand tracking">
-      </video>
-
+      <video id="camera" autoplay playsinline muted aria-label="Live webcam used for hand tracking"></video>
       <canvas id="filterCanvas" aria-hidden="true"></canvas>
-
       <div class="portal-aura" aria-hidden="true"></div>
-
-      <div
-        class="portal-ripple"
-        id="portal-ripple"
-        aria-hidden="true">
-      </div>
-
+      <div class="portal-ripple" id="portal-ripple" aria-hidden="true"></div>
       <div class="portal-ring" aria-hidden="true"></div>
-
-      <div
-        class="portal-particles"
-        id="portal-particles"
-        aria-hidden="true">
-      </div>
-
-      <div class="portal-center">
-        <span id="portal-label">STAGE 2</span>
-      </div>
-
+      <div class="portal-particles" id="portal-particles" aria-hidden="true"></div>
+      <div class="portal-center"><span id="portal-label">STAGE 2</span></div>
     </div>
 
-    <!-- Filter Selection -->
     <section class="filter-panel" aria-label="Camera filters">
       <h2>PORTAL EFFECTS</h2>
-
-      <p>
-        After activating the portal, lower your hand
-        and raise an open palm again to cycle through
-        filters. You can also click a filter.
-      </p>
-
+      <p>Raise an open palm to activate the portal. Lower it, then raise it again to cycle filters. Buttons also work.</p>
       <div class="filter-buttons">
-
-        <button
-          class="effect-btn selected"
-          data-effect="normal"
-          aria-pressed="true">
-          Normal
-        </button>
-
-        <button
-          class="effect-btn"
-          data-effect="psychedelic"
-          aria-pressed="false">
-          Psychedelic
-        </button>
-
-        <button
-          class="effect-btn"
-          data-effect="liquid"
-          aria-pressed="false">
-          Liquid Mirror
-        </button>
-
-        <button
-          class="effect-btn"
-          data-effect="glitch"
-          aria-pressed="false">
-          Digital Glitch
-        </button>
-
-        <button
-          class="effect-btn"
-          data-effect="dream"
-          aria-pressed="false">
-          Dreamwave
-        </button>
-
+        <button class="effect-btn selected" data-effect="normal" aria-pressed="true">Normal</button>
+        <button class="effect-btn" data-effect="psychedelic" aria-pressed="false">Psychedelic</button>
+        <button class="effect-btn" data-effect="liquid" aria-pressed="false">Liquid Mirror</button>
+        <button class="effect-btn" data-effect="glitch" aria-pressed="false">Digital Glitch</button>
+        <button class="effect-btn" data-effect="dream" aria-pressed="false">Dreamwave</button>
       </div>
     </section>
 
-    <!-- Portal Connection Status -->
     <h2 id="connection">Portal Standby</h2>
+    <p id="status" role="status" aria-live="polite">Activate your webcam to begin.</p>
 
-    <p id="status" role="status" aria-live="polite">
-      Activate your webcam to begin.
-    </p>
-
-    <!-- Main Controls -->
     <div class="buttons">
-
-      <button id="start">
-        Activate Camera
-      </button>
-
-      <button id="manual" disabled>
-        Activate Portal Manually
-      </button>
-
-      <button id="reset" disabled>
-        Reset Portal
-      </button>
-
+      <button id="start">Activate Camera</button>
+      <button id="manual" disabled>Activate Portal Manually</button>
+      <button id="reset" disabled>Reset Portal</button>
     </div>
 
-    <!-- Accessibility -->
     <label class="motion-control">
-      <input type="checkbox" id="reduce-motion">
-      Reduce Motion
+      <input type="checkbox" id="reduce-motion"> Reduce Motion
     </label>
-
   </main>
 </body>
 </html>
